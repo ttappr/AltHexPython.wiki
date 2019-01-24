@@ -7,3 +7,21 @@ There are also some additions such as a full set of symbolic values for things l
 I have the Windows project files set up for VS 2017. The DLL can be built independently of HexChat (which uses 2015). Just place the work folder in the 'plugins' folder of the HexChat project and build only this module. For Linux, the meson.build file in the root of the HexChat project needs a small update: replace 'c_std=gnu89' with 'c_std=gnu11' at the top of the file, then build the HexChat project ('meson build' on the command line, followed by 'ninja -C build'). Place the DLL or .so (Linux) in the user's AppData\roaming\hexchat\addons folder (Windows) or .config/hexchat/addons (Linux).
 
 The plugin is not set up right now to autoload .py files on startup. Just issue /load <pythonplugin.py> to load Python plugins. Use /mpy console to get to the console, or /mpy exec to issue commands from any other window.
+
+Example using an asynchronous Delegate to invoke code on the main thread:
+ >>> import hexchat as hc
+ >>> import threading as th
+ >>> import traceback as tb
+ >>> r = None
+ >>> def raiseserror(): raise Exception("Error!")
+ >>> re_delg = hc.Delegate(raiseserror, True)
+ >>> def threadfunc(): global r; r = re_delg()
+ >>> t = th.Thread(target=threadfunc)
+ >>> t.start()
+ >>> r
+ <hexchat.AsyncResult object at 0x7fe9cc11d4b0>
+ >>> r.error
+ Exception('Error!',)
+ >>> tb.print_tb(r.error.__traceback__)
+   File "<string>", line 1, in raiseserror
+
