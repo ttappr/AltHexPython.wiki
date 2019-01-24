@@ -20,8 +20,8 @@ Example using an asynchronous Delegate to invoke code on the main thread: <br>
 `>>> t = th.Thread(target=threadfunc)`  
 `>>> t.start()`  
 `>>> r`  
- <hexchat.AsyncResult object at 0x7fe9cc11d4b0>`  
+` <hexchat.AsyncResult object at 0x7fe9cc11d4b0>`  
 `>>> r.error`  
- Exception('Error!',)`  
+` Exception('Error!',)`  
 `>>> tb.print_tb(r.error.__traceback__)`  
-   File "<string>", line 1, in raiseserror` 
+`   File "<string>", line 1, in raiseserror` 
