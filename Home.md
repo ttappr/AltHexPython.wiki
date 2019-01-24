@@ -8,20 +8,21 @@ I have the Windows project files set up for VS 2017. The DLL can be built indepe
 
 The plugin is not set up right now to autoload .py files on startup. Just issue /load <pythonplugin.py> to load Python plugins. Use /mpy console to get to the console, or /mpy exec to issue commands from any other window.
 
-Example using an asynchronous Delegate to invoke code on the main thread:
-` >>> import hexchat as hc<b>`
- `>>> import threading as th<b>`
- `>>> import traceback as tb<b>`
- `>>> r = None<b>`
- `>>> def raiseserror(): raise Exception("Error!")<b>`
- `>>> re_delg = hc.Delegate(raiseserror, True)<b>`
- `>>> def threadfunc(): global r; r = re_delg()<b>`
- `>>> t = th.Thread(target=threadfunc)<b>`
- `>>> t.start()<b>`
- `>>> r<b>`
- `<hexchat.AsyncResult object at 0x7fe9cc11d4b0><b>`
- `>>> r.error<b>`
- `Exception('Error!',)<b>`
- `>>> tb.print_tb(r.error.__traceback__)<b>`
+Example using an asynchronous Delegate to invoke code on the main thread: <br>
+
+ `>>> import hexchat as hc<br>`
+ `>>> import threading as th<br>`
+ `>>> import traceback as tb<br>`
+ `>>> r = None<br>`
+ `>>> def raiseserror(): raise Exception("Error!")<br>`
+ `>>> re_delg = hc.Delegate(raiseserror, True)<br>`
+ `>>> def threadfunc(): global r; r = re_delg()<br>`
+ `>>> t = th.Thread(target=threadfunc)<br>`
+ `>>> t.start()<br>`
+ `>>> r<br>`
+ `<hexchat.AsyncResult object at 0x7fe9cc11d4b0><br>`
+ `>>> r.error<br>`
+ `Exception('Error!',)<br>`
+ `>>> tb.print_tb(r.error.__traceback__)<br>`
    `File "<string>", line 1, in raiseserror`
 
