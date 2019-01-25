@@ -8,20 +8,14 @@ I have the Windows project files set up for VS 2017. The DLL can be built indepe
 
 The plugin is not set up right now to autoload .py files on startup. Just issue /load <pythonplugin.py> to load Python plugins. Use /mpy console to get to the console, or /mpy exec to issue commands from any other window.
 
-Example using an asynchronous Delegate to invoke code on the main thread: <br>
+Example using n synchronous Delegate to invoke code on the main thread: <br>
 
-`>>> import hexchat as hc`  
-`>>> import threading as th`  
-`>>> import traceback as tb`  
+`>>> from hexchat import synchronous as sc`  
 `>>> r = None`  
-`>>> def raiseserror(): raise Exception("Error!")`  
-`>>> re_delg = hc.Delegate(raiseserror, True)`  
-`>>> def threadfunc(): global r; r = re_delg()`  
+`>>> def threadfunc(): global r; r = sc.get_list('channels')`  
 `>>> t = th.Thread(target=threadfunc)`  
 `>>> t.start()`  
 `>>> r`  
-` <hexchat.AsyncResult object at 0x7fe9cc11d4b0>`  
-`>>> r.error`  
-` Exception('Error!',)`  
-`>>> tb.print_tb(r.error.__traceback__)`  
-`   File "<string>", line 1, in raiseserror` 
+`[channels_item(channel='#hexchat', channelkey='', chanmodes='eIbq,k,flj,CFLMPQScgimnprstz', chantypes='#', context=Context(network='elitebnc', channel='#hexchat'), flags=1397401, id=0, lag=186, maxmodes=4, network='elitebnc', nickmodes='ov', nickprefixes='@+', queue=0, server='kornbluth.freenode.net', type=2, users=303),`  
+ 
+ `channels_item(channel='#python', channelkey='', chanmodes='eIbq,k,flj,CFLMPQScgimnprstz', chantypes='#', context=Context(network='elitebnc', channel='#python'), flags=1397401, id=0, lag=186, maxmodes=4, network='elitebnc', nickmodes='ov', nickprefixes='@+', queue=0, server='kornbluth.freenode.net', type=2, users=1888)]`  
