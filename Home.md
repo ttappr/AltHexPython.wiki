@@ -8,7 +8,7 @@ I have the Windows project files set up for VS 2017. The DLL can be built indepe
 
 The plugin doesn't currently autoload .py files on startup. Just issue '/load <pythonplugin.py>' to load Python plugins. Use '/mpy console' to get to the console, or '/mpy exec' to issue commands from any other window.
 
-Example using a synchronous Delegate to invoke code the API from a thread: 
+Example using a synchronous Delegate to invoke the API from a thread: 
 
 `>>> from hexchat import synchronous as sc`  
 `>>> r = None`  
