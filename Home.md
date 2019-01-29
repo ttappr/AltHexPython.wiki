@@ -20,7 +20,7 @@ Example using a synchronous Delegate to invoke the API from a thread:
 
 `>>> from hexchat import synchronous as sc`  
 `>>> r = None`  
-`>>> def threadfunc(): 
+`>>> def threadfunc():`  
 `...     global r`  
 `...     r = sc.get_list('channels')`  
 ``  
