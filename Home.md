@@ -6,7 +6,7 @@ Welcome to the AltHexPython wiki!
 * Code coloration in Console.
 * Multi-line statements in Console.
 * Symbolic values from tables in HexChat API (color codes, mask values, etc.)
-* Intuitive __repr__() text for objects.
+* Intuitive `__repr__()` text for objects.
 
 This was a HexChat plugin I threw together that shares the same features as the existing plugin but supports multi-threaded Python plugins in an entirely different way. All HexChat API calls are required to execute on HexChat's main thread. Delegates are provided that wrap API calls and can be invoked from other threads. When a Delegate is invoked, it invokes the wrapped callable on the main thread.
 
@@ -23,8 +23,8 @@ Example using a synchronous Delegate to invoke the API from a thread:
 `>>> def threadfunc():`  
 `...     global r`  
 `...     r = sc.get_list('channels')`  
-`>>> t = threading.Thread(target=threadfunc)`  
 `   `  
+`>>> t = threading.Thread(target=threadfunc)`  
 `>>> t.start()`  
 `>>> r`  
 `[channels_item(channel='#hexchat', channelkey='', chanmodes='eIbq,k,flj,CFLMPQScgimnprstz', chantypes='#', context=Context(network='elitebnc', channel='#hexchat'), flags=1397401, id=0, lag=186, maxmodes=4, network='elitebnc', nickmodes='ov', nickprefixes='@+', queue=0, server='kornbluth.freenode.net', type=2, users=303),`  
