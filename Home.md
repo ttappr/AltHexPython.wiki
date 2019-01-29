@@ -24,6 +24,7 @@ Example using a synchronous Delegate to invoke the API from a thread:
 `...     global r`  
 `...     r = sc.get_list('channels')`  
 `>>> t = threading.Thread(target=threadfunc)`  
+`   `  
 `>>> t.start()`  
 `>>> r`  
 `[channels_item(channel='#hexchat', channelkey='', chanmodes='eIbq,k,flj,CFLMPQScgimnprstz', chantypes='#', context=Context(network='elitebnc', channel='#hexchat'), flags=1397401, id=0, lag=186, maxmodes=4, network='elitebnc', nickmodes='ov', nickprefixes='@+', queue=0, server='kornbluth.freenode.net', type=2, users=303),`  
