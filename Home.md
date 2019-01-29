@@ -23,7 +23,6 @@ Example using a synchronous Delegate to invoke the API from a thread:
 `>>> def threadfunc():`  
 `...     global r`  
 `...     r = sc.get_list('channels')`  
-``  
 `>>> t = threading.Thread(target=threadfunc)`  
 `>>> t.start()`  
 `>>> r`  
