@@ -4,7 +4,7 @@ This was a HexChat plugin I threw together that shares the same features as the 
 
 There are also some additions such as a full set of symbolic values for things like flags and IRC color codes. And the Python Console it provides has syntax highlighting (code colorization).
 
-Binaries for Linux and Windows are included in the sources. To build, the work folder of this project can be placed in the 'addons' folder of the hexchat project. It should build on Linux per the instructions on how to build hexchat.
+Binaries for Linux and Windows are included in the sources. To build, the work folder of this project can be placed in the 'plugins' folder of the hexchat project. It should build on Linux per the instructions on how to build hexchat.
 
 The plugin doesn't currently autoload .py files on startup. Just issue '/load <pythonplugin.py>' to load Python plugins. Use '/mpy console' to get to the console, or '/mpy exec' to issue commands from any other window.
 
