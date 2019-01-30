@@ -3,7 +3,7 @@ Welcome to the AltHexPython wiki!
 * Thread-safe Delegates for HexChat API.
 * Synchronous and asynchronous invokation models.
 * Single global Console interpreter accessible via any window.
-* Code coloration in Console.
+* Code colorization in Console.
 * Multi-line statements in Console.
 * Symbolic values from tables in HexChat API (color codes, mask values, etc.)
 * Intuitive `__repr__()` text for objects.
