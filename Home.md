@@ -7,6 +7,7 @@ Welcome to the AltHexPython wiki!
 * Multi-line statements in Console.
 * Symbolic values from tables in HexChat API (color codes, mask values, etc.)
 * Intuitive `__repr__()` text for objects.
+* Work In Progress: ability to load sensitive modules like glib from subinterpreters. Found a simple solution that works - will be available in sources soon.
 
 This was a HexChat plugin I threw together that shares the same features as the existing plugin but supports multi-threaded Python plugins in an entirely different way. All HexChat API calls are required to execute on HexChat's main thread. Delegates are provided that wrap API calls and can be invoked from other threads. When a Delegate is invoked, it invokes the wrapped callable on the main thread.
 
